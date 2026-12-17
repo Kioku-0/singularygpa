@@ -1,4 +1,4 @@
-# SingularyGpa
+# SingularyGPA
 
 Калькулятор оценок и GPA для Платонуса.
 

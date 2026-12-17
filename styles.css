@@ -268,6 +268,20 @@ button:active { transform: scale(0.98); }
 .formula { color: var(--faint); font-size: 12.5px; line-height: 1.6; padding: 4px 6px 0; }
 .formula b { color: var(--muted); display: block; margin-bottom: 2px; }
 
+/* Ссылка на сайт-версию (только в APK) */
+.site-link {
+  display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 12px 14px;
+  border-radius: 16px; text-decoration: none; color: var(--text);
+  background: var(--plate, var(--surface-2)); border: 1px solid var(--border);
+  -webkit-backdrop-filter: blur(var(--blur)); backdrop-filter: blur(var(--blur));
+}
+.site-link svg { width: 22px; height: 22px; flex: none; fill: none; stroke: var(--accent-hi); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.site-link span { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.site-link b { font-size: 14.5px; font-weight: 650; }
+.site-link small { color: var(--muted); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.site-link .site-link-go { width: 18px; height: 18px; stroke: var(--muted); }
+.site-link:active { transform: scale(.98); }
+
 /* ---------- шторка ---------- */
 .sheet-backdrop { position: fixed; inset: 0; z-index: 10; background: rgba(4, 1, 10, 0.6); }
 .sheet {

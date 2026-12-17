@@ -35,6 +35,9 @@
 
   showTab(store.get("sg.tab", "calc"));
 
+  // в APK показываем ссылку на сайт-версию (откроется в браузере телефона)
+  $("siteLink").hidden = !SG.IS_APK;
+
   // Сайт-приложение (iPhone, браузер): работа без интернета и защита данных от автоочистки.
   // В APK файлы и так внутри приложения — там service worker не нужен.
   if (!SG.IS_APK && "serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {

@@ -1,6 +1,6 @@
 {
-  "name": "SingularyGpa",
-  "short_name": "SingularyGpa",
+  "name": "SingularyGPA",
+  "short_name": "SingularyGPA",
   "description": "Калькулятор оценок и GPA для Платонуса: сколько нужно набрать на экзамене, транскрипт и GPA по курсам.",
   "lang": "ru",
   "start_url": "./index.html",

@@ -2,7 +2,7 @@
    Оболочка кэшируется сразу, тяжёлые файлы распознавания (~12 МБ) — в фоне после установки. */
 // При каждой новой версии сайта меняйте VERSION — иначе телефоны останутся на старых файлах из кэша.
 // Новые файлы приложения добавляйте в SHELL или HEAVY.
-const VERSION = "sg-4.3";
+const VERSION = "sg-4.4";
 const SHELL = [
   "./", "./index.html", "./styles.css", "./manifest.webmanifest",
   "./core.js", "./ocr.js", "./bg.js", "./look.js", "./pdfimport.js", "./calc.js", "./transcript.js", "./main.js",
