@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07030f">
+<title>SingularyGpa</title>
+<meta name="description" content="Калькулятор оценок и GPA для Платонуса">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SingularyGpa">
+<meta name="format-detection" content="telephone=no">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="bg" aria-hidden="true">
+  <div class="bg-image" id="bgImage"></div>
+  <div class="bg-shade"></div>
+</div>
+
+<main class="app">
+
+  <header class="top">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 108 108" aria-hidden="true">
+        <defs>
+          <radialGradient id="lgBg" cx="54" cy="50" r="64" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#3d1675"/><stop offset=".5" stop-color="#1a0935"/><stop offset="1" stop-color="#07020f"/>
+          </radialGradient>
+          <radialGradient id="lgNebL" cx="30" cy="72" r="28" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#c026d3" stop-opacity=".38"/><stop offset="1" stop-color="#c026d3" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="lgNebR" cx="80" cy="32" r="26" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#6366f1" stop-opacity=".4"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="lgGlow" cx="54" cy="48" r="28" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#d8b4fe" stop-opacity=".85"/><stop offset=".5" stop-color="#a855f7" stop-opacity=".35"/><stop offset="1" stop-color="#a855f7" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="lgDisk" x1="24" y1="48" x2="84" y2="48" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#6d28d9"/><stop offset=".3" stop-color="#c084fc"/><stop offset=".5" stop-color="#fdf4ff"/><stop offset=".7" stop-color="#e879f9"/><stop offset="1" stop-color="#7c3aed"/>
+          </linearGradient>
+          <linearGradient id="lgFrame" x1="20" y1="20" x2="88" y2="88" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#e9d5ff"/><stop offset=".5" stop-color="#a855f7" stop-opacity=".35"/><stop offset="1" stop-color="#f0abfc"/>
+          </linearGradient>
+          <linearGradient id="lgText" x1="0" y1="66" x2="0" y2="80" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9d5ff"/>
+          </linearGradient>
+        </defs>
+        <rect width="108" height="108" rx="26" fill="url(#lgBg)"/>
+        <rect width="108" height="108" rx="26" fill="url(#lgNebL)"/>
+        <rect width="108" height="108" rx="26" fill="url(#lgNebR)"/>
+        <g fill="#fff">
+          <circle cx="29" cy="34" r="1" opacity=".9"/><circle cx="80" cy="26" r=".8" opacity=".7"/>
+          <circle cx="24" cy="56" r=".7" opacity=".6"/><circle cx="86" cy="58" r="1" opacity=".85"/>
+          <circle cx="33" cy="82" r=".7" opacity=".6"/><circle cx="78" cy="84" r=".8" opacity=".7"/>
+          <circle cx="70" cy="22" r=".6" opacity=".5"/><circle cx="40" cy="22" r=".6" opacity=".5"/>
+        </g>
+        <circle cx="54" cy="54" r="33.5" fill="none" stroke="url(#lgFrame)" stroke-width="1.3" opacity=".85"/>
+        <circle cx="54" cy="48" r="28" fill="url(#lgGlow)"/>
+        <g transform="rotate(-12 54 48)"><path d="M24 48A30 8.5 0 0 1 84 48" fill="none" stroke="url(#lgDisk)" stroke-width="3" opacity=".7"/></g>
+        <path d="M39 48A15 15 0 0 1 69 48" fill="none" stroke="#f5d0fe" stroke-width="1.4" opacity=".6"/>
+        <circle cx="54" cy="48" r="11" fill="#030008"/>
+        <circle cx="54" cy="48" r="12.3" fill="none" stroke="#f3e8ff" stroke-width="1.5"/>
+        <g transform="rotate(-12 54 48)"><path d="M24 48A30 8.5 0 0 0 84 48" fill="none" stroke="url(#lgDisk)" stroke-width="3.8"/></g>
+        <g stroke="url(#lgText)" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M46.2 68.8A6 6 0 1 0 48 73H43.5"/>
+          <path d="M53 79V67H57A3.2 3.2 0 0 1 57 73.4H53"/>
+          <path d="M63 79L67.5 67L72 79M64.7 74.5H70.3"/>
+        </g>
+      </svg>
+      <div>
+        <div class="brand-name">Singulary<span>Gpa</span></div>
+        <div class="brand-sub" id="brandSub">сколько нужно набрать</div>
+      </div>
+    </div>
+    <button class="icon-btn" id="openBgSheet" type="button" aria-label="Оформление">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.8-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11.5" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/></svg>
+    </button>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button type="button" role="tab" data-tab="calc" id="tabCalc">Калькулятор</button>
+    <button type="button" role="tab" data-tab="transcript" id="tabTranscript">Транскрипт · GPA</button>
+  </nav>
+
+  <!-- ===================== Калькулятор ===================== -->
+  <div class="view" id="viewCalc">
+    <button class="import" id="importBtn" type="button">
+      <span class="import-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M8 10h8M8 14h5"/></svg>
+      </span>
+      <span class="import-text">
+        <b id="importTitle">Загрузить скрин из Платонуса</b>
+        <small id="importSub">Оценки и название предмета заполнятся сами</small>
+      </span>
+      <span class="import-progress" id="importProgress"></span>
+    </button>
+    <input type="file" id="importFile" accept="image/*" hidden>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Оценки</h2>
+        <button class="link-btn" id="clearBtn" type="button">Очистить</button>
+      </div>
+      <div class="grid">
+        <label class="tile" for="tek">
+          <span class="tile-label">Ср.тек</span>
+          <input id="tek" type="text" inputmode="decimal" autocomplete="off" placeholder="—">
+        </label>
+        <label class="tile" for="rk1">
+          <span class="tile-label">Рубежный контроль 1</span>
+          <input id="rk1" type="text" inputmode="decimal" autocomplete="off" placeholder="—">
+        </label>
+        <label class="tile" for="rk2">
+          <span class="tile-label">Рубежный контроль 2</span>
+          <input id="rk2" type="text" inputmode="decimal" autocomplete="off" placeholder="—">
+        </label>
+        <label class="tile" for="exam">
+          <span class="tile-label">Экзамен</span>
+          <input id="exam" type="text" inputmode="decimal" autocomplete="off" placeholder="—">
+        </label>
+      </div>
+      <div class="rating" id="ratingRow" hidden>
+        <span>Рейтинг допуска</span>
+        <b id="ratingValue">—</b>
+      </div>
+      <div class="target">
+        <label class="tile tile-target" for="target">
+          <span class="tile-label">Желаемая оценка</span>
+          <input id="target" type="text" inputmode="decimal" autocomplete="off" placeholder="—">
+        </label>
+        <div class="chips" id="chips">
+          <button type="button" data-t="50">50</button>
+          <button type="button" data-t="70">70</button>
+          <button type="button" data-t="75">75</button>
+          <button type="button" data-t="85">85</button>
+          <button type="button" data-t="90">90</button>
+          <button type="button" data-t="95">95</button>
+          <button type="button" data-t="100">100</button>
+        </div>
+      </div>
+      <p class="hint">Чего ещё нет, оставьте пустым. Например, экзамен.</p>
+    </section>
+
+    <section class="panel result" id="resultPanel" hidden>
+      <div id="result"></div>
+      <div class="save">
+        <input id="subjName" type="text" maxlength="80" placeholder="Название предмета" autocomplete="off">
+        <input id="subjCredits" class="credits" type="text" inputmode="numeric" maxlength="2" placeholder="Кр." autocomplete="off" aria-label="Кредиты">
+        <button class="btn-primary" id="saveBtn" type="button">Сохранить</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Мои предметы <span class="count" id="subjCount"></span></h2>
+          <button class="term-link" id="changeTerm" type="button"><span id="termLabel"></span> ›</button>
+        </div>
+        <button class="fold-btn" id="foldSubjects" type="button" aria-expanded="true" aria-controls="subjects">
+          <span id="foldLabel">Свернуть</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+        </button>
+      </div>
+      <div id="subjects"></div>
+    </section>
+
+    <footer class="formula">
+      <b>Как считается</b>
+      <div>Итог = Ср.тек × 0,4 + (РК1 + РК2) ÷ 2 × 0,2 + Экзамен × 0,4</div>
+      <div>Рейтинг допуска = (Ср.тек × 0,4 + (РК1 + РК2) ÷ 2 × 0,2) ÷ 0,6</div>
+      <div>Ниже 50 — предмет не засчитан.</div>
+    </footer>
+  </div>
+
+  <!-- ===================== Транскрипт ===================== -->
+  <div class="view" id="viewTranscript" hidden>
+    <section class="panel summary">
+      <div class="sum-top">
+        <div>
+          <div class="sum-label">GPA за весь период</div>
+          <div class="sum-gpa" id="sumGpa">—</div>
+        </div>
+        <div class="sum-stats">
+          <div><b id="sumCredits">0</b><span>кредитов</span></div>
+          <div><b id="sumCount">0</b><span>предметов</span></div>
+        </div>
+      </div>
+      <div class="now">
+        <span>Сейчас я на</span>
+        <select id="curCourse" aria-label="Курс">
+          <option value="1">1 курсе</option><option value="2">2 курсе</option>
+          <option value="3">3 курсе</option><option value="4">4 курсе</option>
+        </select>
+        <select id="curSem" aria-label="Семестр">
+          <option value="1">1 семестре</option><option value="2">2 семестре</option>
+        </select>
+      </div>
+      <p class="now-hint" id="nowHint">Выберите свой курс и семестр — туда будут сохраняться предметы из калькулятора.</p>
+    </section>
+
+    <button class="import" id="trImportBtn" type="button">
+      <span class="import-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+      </span>
+      <span class="import-text">
+        <b id="trImportTitle">Загрузить транскрипт</b>
+        <small id="trImportSub">PDF из Платонуса или скрины — можно сразу несколько</small>
+      </span>
+      <span class="import-progress" id="trImportProgress"></span>
+    </button>
+    <input type="file" id="trImportFile" accept="image/*,application/pdf,.pdf" multiple hidden>
+
+    <div class="course-tabs" id="courseTabs"></div>
+    <div id="courseView"></div>
+
+    <footer class="formula">
+      <b>Как считается GPA</b>
+      <div>GPA = Σ (балл × кредиты) ÷ Σ кредитов</div>
+      <div>95–100 → 4,0 · 90–94 → 3,67 · 85–89 → 3,33 · 80–84 → 3,0 · 75–79 → 2,67 · 70–74 → 2,33 · 65–69 → 2,0 · 60–64 → 1,67 · 55–59 → 1,33 · 50–54 → 1,0 · 25–49 → 0,5 · ниже → 0</div>
+      <div>Предметы без итоговой оценки или без кредитов в GPA не входят.</div>
+    </footer>
+  </div>
+</main>
+
+<!-- Шторка: фон -->
+<div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+<div class="sheet" id="bgSheet" role="dialog" aria-modal="true" aria-labelledby="bgSheetTitle" hidden>
+  <div class="sheet-grip"></div>
+  <div class="sheet-body">
+    <h2 id="bgSheetTitle">Оформление</h2>
+
+    <h3 class="sheet-sub">Фон</h3>
+    <div class="bg-grid" id="bgGrid"></div>
+    <input type="file" id="bgFile" accept="image/*" hidden>
+    <label class="slider">
+      <span>Масштаб <b id="zoomValue"></b></span>
+      <input type="range" id="zoomRange" min="100" max="300" step="5">
+    </label>
+    <div class="slider-pair">
+      <label class="slider">
+        <span>Сдвиг ↔ <b id="posXValue"></b></span>
+        <input type="range" id="posXRange" min="0" max="100" step="1">
+      </label>
+      <label class="slider">
+        <span>Сдвиг ↕ <b id="posYValue"></b></span>
+        <input type="range" id="posYRange" min="0" max="100" step="1">
+      </label>
+    </div>
+    <label class="slider">
+      <span><span id="dimLabel">Затемнение фона</span> <b id="dimValue"></b></span>
+      <input type="range" id="dimRange" min="0" max="85" step="5">
+    </label>
+
+    <h3 class="sheet-sub">Карточки</h3>
+    <div class="seg" id="cardMode" role="radiogroup" aria-label="Вид карточек">
+      <button type="button" data-mode="glass">Стекло</button>
+      <button type="button" data-mode="clear">Акценты</button>
+    </div>
+    <p class="seg-hint" id="modeHint"></p>
+    <label class="slider" id="opacityRow">
+      <span>Плотность плашек <b id="opacityValue"></b></span>
+      <input type="range" id="opacityRange" min="0" max="100" step="5">
+    </label>
+    <label class="slider">
+      <span>Размытие фона под плашками <b id="blurValue"></b></span>
+      <input type="range" id="blurRange" min="0" max="24" step="2">
+    </label>
+
+    <h3 class="sheet-sub">Цвет интерфейса</h3>
+    <div class="swatches" id="accentSwatches"></div>
+    <h3 class="sheet-sub">Цвет надписей</h3>
+    <div class="swatches" id="textSwatches"></div>
+
+    <button class="link-btn reset-look" id="resetLook" type="button">Сбросить оформление</button>
+  </div>
+  <button class="btn-secondary wide" id="closeSheet" type="button">Готово</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="ocr.js"></script>
+<script src="core.js"></script>
+<script src="bg.js"></script>
+<script src="look.js"></script>
+<script src="pdfimport.js"></script>
+<script src="calc.js"></script>
+<script src="transcript.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

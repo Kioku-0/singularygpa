@@ -1,0 +1,17 @@
+{
+  "name": "SingularyGpa",
+  "short_name": "SingularyGpa",
+  "description": "Калькулятор оценок и GPA для Платонуса: сколько нужно набрать на экзамене, транскрипт и GPA по курсам.",
+  "lang": "ru",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07030f",
+  "theme_color": "#07030f",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
